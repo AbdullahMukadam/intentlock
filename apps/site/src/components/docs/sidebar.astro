@@ -1,7 +1,7 @@
 ---
 import Search from "@astrojs/starlight/components/Search.astro";
 
-import { GITHUB_URL, SIGN_IN_URL } from "../../lib/links";
+import { GITHUB_URL, SELF_HOST_PATH } from "../../lib/links";
 import Icon, { type IconName } from "../icon.astro";
 
 const { sidebar } = Astro.locals.starlightRoute;
@@ -62,7 +62,7 @@ const hasCurrent = (entry: Entry): boolean =>
   <a href={GITHUB_URL} class="icon-button" aria-label="GitHub">
     <Icon name="github" />
   </a>
-  <a href={SIGN_IN_URL} class="mobile-sign-in">Sign in</a>
+  <a href={SELF_HOST_PATH} class="mobile-self-host">Self-host</a>
   <button type="button" class="icon-button" data-theme-toggle aria-label="Toggle dark mode">
     <Icon name="sun" class="sun" />
     <Icon name="moon" class="moon" />
@@ -218,7 +218,7 @@ const hasCurrent = (entry: Entry): boolean =>
     display: none;
   }
 
-  .mobile-sign-in {
+  .mobile-self-host {
     margin-inline-end: auto;
     color: var(--foreground);
     font-size: 0.875rem;
@@ -227,7 +227,7 @@ const hasCurrent = (entry: Entry): boolean =>
   }
 
   @media (min-width: 50rem) {
-    .mobile-sign-in {
+    .mobile-self-host {
       display: none;
     }
   }
