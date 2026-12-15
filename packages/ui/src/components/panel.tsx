@@ -5,7 +5,10 @@ function Panel({ className, ...props }: React.ComponentProps<"section">) {
   return (
     <section
       data-slot="panel"
-      className={cn("bg-hatch flex min-w-0 flex-col rounded-xl border bg-panel p-1", className)}
+      className={cn(
+        "flex min-w-0 flex-col rounded-2xl border bg-panel p-1 shadow-[0_1px_2px_0_rgb(0_0_0/0.03)]",
+        className,
+      )}
       {...props}
     />
   );
@@ -15,7 +18,10 @@ function PanelHeader({ className, ...props }: React.ComponentProps<"header">) {
   return (
     <header
       data-slot="panel-header"
-      className={cn("flex min-h-10 items-center justify-between gap-3 px-3 py-1.5", className)}
+      className={cn(
+        "flex min-h-11 items-center justify-between gap-3 py-1.5 pr-2.5 pl-4",
+        className,
+      )}
       {...props}
     />
   );
@@ -26,7 +32,7 @@ function PanelTitle({ className, ...props }: React.ComponentProps<"h2">) {
     <h2
       data-slot="panel-title"
       className={cn(
-        "flex items-center gap-2 text-sm font-medium [&_svg]:size-4 [&_svg]:text-muted-foreground",
+        "flex items-center gap-2 text-[15px] font-medium tracking-[-0.01em] [&_svg]:size-4 [&_svg]:text-muted-foreground",
         className,
       )}
       {...props}
@@ -61,7 +67,10 @@ function PanelBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="panel-body"
-      className={cn("min-w-0 flex-1 rounded-lg border bg-card p-4 shadow-xs", className)}
+      className={cn(
+        "min-w-0 flex-1 rounded-xl bg-card p-5 shadow-[0_1px_3px_0_rgb(0_0_0/0.05),0_1px_2px_-1px_rgb(0_0_0/0.05)]",
+        className,
+      )}
       {...props}
     />
   );
