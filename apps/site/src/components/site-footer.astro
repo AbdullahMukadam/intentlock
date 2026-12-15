@@ -9,6 +9,12 @@ import {
 } from "../lib/links";
 import BrandMark from "./brand-mark.astro";
 
+interface Props {
+  framed?: boolean;
+}
+
+const { framed = true } = Astro.props;
+
 const LINKS = [
   { href: DOCS_PATH, label: "Docs" },
   { href: PRICING_PATH, label: "Pricing" },
@@ -19,9 +25,12 @@ const LINKS = [
 ];
 ---
 
-<footer class="border-t bg-background">
+<footer class="border-t border-border/60 bg-background">
   <div
-    class="mx-auto flex max-w-6xl flex-col gap-4 border-x px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+    class:list={[
+      "mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8",
+      framed && "border-x",
+    ]}
   >
     <div class="flex items-center gap-2 text-[13px] text-muted-foreground">
       <BrandMark class="size-6" />

@@ -1,7 +1,8 @@
 ---
-import { OUTLINE_BUTTON_SMALL } from "../lib/button";
+import { ICON_BUTTON, PRIMARY_BUTTON_SMALL } from "../lib/button";
 import { DOCS_PATH, GITHUB_URL, PRICING_PATH, SELF_HOST_PATH } from "../lib/links";
 import BrandMark from "./brand-mark.astro";
+import Icon from "./icon.astro";
 import Corners from "./landing/corners.astro";
 
 const NAV = [
@@ -10,44 +11,49 @@ const NAV = [
   { href: "/#self-host", label: "Self-host" },
   { href: PRICING_PATH, label: "Pricing" },
   { href: DOCS_PATH, label: "Docs" },
-  { href: GITHUB_URL, label: "GitHub" },
 ];
 ---
 
 <header class="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
   <a
     href="#main"
-    class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-card focus:px-3 focus:py-2"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-card focus:px-3 focus:py-2"
   >
     Skip to content
   </a>
   <div
-    class="relative mx-auto grid h-13 max-w-6xl grid-cols-[1fr_auto] items-center gap-4 border-x px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]"
+    class="relative mx-auto grid h-14 max-w-6xl grid-cols-[1fr_auto] items-center gap-2 border-x px-4 sm:gap-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]"
   >
     <span class="absolute inset-x-0 bottom-0 block translate-y-full">
       <Corners />
     </span>
-    <a href="/" class="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em]">
-      <BrandMark />
+    <a href="/" class="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
+      <BrandMark class="size-6" />
       Intentlock
     </a>
-    <nav aria-label="Main" class="hidden items-center gap-7 text-sm md:flex">
+    <nav aria-label="Main" class="hidden items-center gap-1 text-sm md:flex">
       {
         NAV.map(({ href, label }) => (
-          <a href={href} class="text-foreground/75 transition-colors hover:text-foreground">
+          <a
+            href={href}
+            class="rounded-lg px-3 py-1.5 font-medium text-foreground/70 transition-colors duration-150 hover:bg-muted hover:text-foreground"
+          >
             {label}
           </a>
         ))
       }
     </nav>
-    <div class="flex items-center justify-end gap-1">
+    <div class="flex items-center justify-end gap-1 sm:gap-1.5">
+      <a href={GITHUB_URL} aria-label="Intentlock on GitHub" class={`${ICON_BUTTON} hidden size-8 sm:inline-flex`}>
+        <Icon name="github-mark" class="size-4" />
+      </a>
       <a
         href={DOCS_PATH}
-        class="inline-flex h-8 items-center rounded-[5px] px-3 text-sm font-medium hover:bg-muted md:hidden"
+        class="inline-flex h-8 items-center rounded-lg px-3 text-sm font-medium hover:bg-muted md:hidden"
       >
         Docs
       </a>
-      <a href={SELF_HOST_PATH} class={OUTLINE_BUTTON_SMALL}>Self-host</a>
+      <a href={SELF_HOST_PATH} class={PRIMARY_BUTTON_SMALL}>Self-host</a>
     </div>
   </div>
 </header>

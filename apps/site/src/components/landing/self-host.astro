@@ -1,10 +1,12 @@
 ---
 import { OUTLINE_BUTTON, PRIMARY_BUTTON } from "../../lib/button";
+import { FRAME, FRAME_PANEL, FRAME_STRIP, ICON_TILE, PLAIN_PANEL } from "../../lib/frame";
 import { DOCS_PATH, GITHUB_URL } from "../../lib/links";
-import Icon from "../icon.astro";
+import Icon, { type IconName } from "../icon.astro";
 import CodePanel from "./code-panel.astro";
+import CopyButton from "./copy-button.astro";
 import Corners from "./corners.astro";
-import SectionHeading from "./section-heading.astro";
+import SectionHeading from "./centered-heading.astro";
 
 const COMMANDS = `BASE=https://raw.githubusercontent.com/AbdullahMukadam/intentlock/main/deploy
 curl -fsSLO $BASE/docker-compose.selfhost.yml
@@ -24,58 +26,88 @@ const OPTIONS = [
   },
 ];
 
-const LICENSES = [
+const LICENSES: { icon: IconName; title: string; text: string }[] = [
   {
+    icon: "package",
     title: "MIT for the SDKs you embed",
     text: "@intentlock/core, sdk, guard and anthropic. Use them anywhere, including closed-source products.",
   },
   {
+    icon: "server",
     title: "Elastic License 2.0 for the server and inbox",
     text: "Run and modify it for your team; not to be offered as a hosted service. A missing license key only changes limits, never enforcement.",
   },
 ];
 ---
 
-<section aria-labelledby="self-host" class="relative">
+<section aria-labelledby="self-host" class="relative border-b px-5 py-14 sm:px-8 md:py-20">
   <Corners />
-  <SectionHeading id="self-host" title="Your server, your audit log, running in a minute" />
-  <div class="grid gap-px border-t bg-border lg:grid-cols-[3fr_2fr]">
-    <CodePanel name="terminal · Docker Compose ≥ 2.23" code={COMMANDS} lang="bash" />
-    <ul class="grid gap-px bg-border">
+  <SectionHeading
+    id="self-host"
+    label="Self-host"
+    title="Your server, your audit log, running in a minute"
+    text="One deployment per team. Plans, policies and every decision stay on infrastructure you control."
+  />
+  <div class="mx-auto mt-12 grid max-w-6xl gap-4 lg:grid-cols-[3fr_2fr]">
+    <div class:list={[FRAME, "flex min-w-0 flex-col"]}>
+      <div class={FRAME_STRIP}>
+        <span class="flex items-center gap-2 font-medium text-foreground">
+          <Icon name="terminal" class="size-3.5" />
+          Terminal
+          <span class="font-normal text-muted-foreground">· Docker Compose ≥ 2.23</span>
+        </span>
+        <CopyButton text={COMMANDS} label="Copy the install commands" />
+      </div>
+      <div class:list={[FRAME_PANEL, "flex-1 overflow-hidden"]}>
+        <CodePanel code={COMMANDS} lang="bash" />
+      </div>
+    </div>
+    <ul class:list={[PLAIN_PANEL, "divide-y divide-border/60"]}>
       {
         OPTIONS.map(({ title, text }) => (
-          <li class="bg-background px-5 py-7 sm:px-6">
-            <h3 class="font-medium tracking-[-0.015em]">{title}</h3>
+          <li class="p-5 sm:p-6">
+            <h3 class="text-sm font-semibold">{title}</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
           </li>
         ))
       }
     </ul>
   </div>
-  <ul class="grid gap-px border-t bg-border md:grid-cols-2">
+  <ul class="mx-auto mt-4 grid max-w-6xl gap-4 md:grid-cols-2">
     {
-      LICENSES.map(({ title, text }) => (
-        <li class="bg-background px-5 py-7 sm:px-6">
-          <h3 class="font-medium tracking-[-0.015em]">{title}</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+      LICENSES.map(({ icon, title, text }) => (
+        <li class:list={[PLAIN_PANEL, "flex gap-3.5 p-5 sm:p-6"]}>
+          <span class={ICON_TILE}>
+            <Icon name={icon} class="size-4" strokeWidth={1.75} />
+          </span>
+          <div>
+            <h3 class="text-sm font-semibold">{title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+          </div>
         </li>
       ))
     }
   </ul>
-  <div class="relative flex flex-col items-center border-t px-5 py-24 text-center">
-    <Corners />
-    <h2 class="text-[2rem] font-medium tracking-[-0.035em] text-balance sm:text-5xl">
+</section>
+
+<section aria-labelledby="cta" class="relative px-5 py-20 sm:px-6 md:py-28">
+  <Corners />
+  <div class="mx-auto flex max-w-xl flex-col items-center text-center">
+    <h2 id="cta" class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
       Put your agents on a plan.
     </h2>
-    <p class="mt-4 max-w-md text-muted-foreground">
-      Open source SDKs, a self-hosted server, and an audit log you can check yourself.
+    <p class="mt-3 text-base leading-relaxed text-foreground/70">
+      Open-source SDKs, a self-hosted server, and an audit log you can check yourself.
     </p>
-    <div class="mt-9 flex flex-wrap justify-center gap-3">
+    <div class="mt-8 flex flex-wrap justify-center gap-2">
+      <a href={GITHUB_URL} class={OUTLINE_BUTTON}>
+        <Icon name="github-mark" class="size-3.5" />
+        View on GitHub
+      </a>
       <a href={DOCS_PATH} class={PRIMARY_BUTTON}>
         Get started
-        <Icon name="arrow-right" />
+        <Icon name="arrow-right" class="size-3.5" />
       </a>
-      <a href={GITHUB_URL} class={OUTLINE_BUTTON}>View on GitHub</a>
     </div>
   </div>
 </section>

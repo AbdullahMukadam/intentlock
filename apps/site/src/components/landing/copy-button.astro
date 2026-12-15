@@ -1,0 +1,35 @@
+---
+import { ICON_BUTTON } from "../../lib/button";
+import Icon from "../icon.astro";
+
+interface Props {
+  text: string;
+  label: string;
+}
+
+const { text, label } = Astro.props;
+---
+
+<button type="button" class:list={[ICON_BUTTON, "copy-button"]} data-copy={text} aria-label={label}>
+  <Icon name="copy" class="copy-idle size-3.5" />
+  <Icon name="check" class="copy-done hidden size-3.5" />
+</button>
+
+<script>
+  const RESET_MS = 1500;
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".copy-button")) {
+    button.addEventListener("click", () => {
+      navigator.clipboard
+        .writeText(button.dataset.copy ?? "")
+        .then(() => {
+          button.querySelector(".copy-idle")?.classList.add("hidden");
+          button.querySelector(".copy-done")?.classList.remove("hidden");
+          setTimeout(() => {
+            button.querySelector(".copy-idle")?.classList.remove("hidden");
+            button.querySelector(".copy-done")?.classList.add("hidden");
+          }, RESET_MS);
+        })
+        .catch(() => undefined);
+    });
+  }
+</script>
