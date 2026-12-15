@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  text?: string;
+}
+
+const { id, label, title, text } = Astro.props;
+---
+
+<div class="mx-auto flex max-w-2xl flex-col items-center text-center">
+  <p class="text-sm text-muted-foreground">{label}</p>
+  <h2 id={id} class="mt-2 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+    {title}
+  </h2>
+  {text && <p class="mt-3 text-base leading-relaxed text-pretty text-foreground/70">{text}</p>}
+</div>

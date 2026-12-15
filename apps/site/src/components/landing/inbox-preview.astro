@@ -1,0 +1,18 @@
+---
+import Corners from "./corners.astro";
+import SectionHeading from "./centered-heading.astro";
+import DecisionPreview from "./decision-preview.astro";
+---
+
+<section aria-labelledby="inbox" class="relative border-b px-5 py-14 sm:px-8 md:py-20">
+  <Corners />
+  <SectionHeading
+    id="inbox"
+    label="The approval inbox"
+    title="See every call, decide the risky ones"
+    text="Each tool call lands in the log as it is checked. Calls a policy holds wait here with their arguments and the rule that stopped them."
+  />
+  <div class="mx-auto mt-12 max-w-5xl">
+    <DecisionPreview />
+  </div>
+</section>

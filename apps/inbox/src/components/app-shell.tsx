@@ -41,7 +41,6 @@ import { useTheme } from "next-themes";
 import { createContext, use, useEffect, useState } from "react";
 
 import { BrandMark } from "@/components/brand-mark";
-import { FrameCorners } from "@/components/frame-corners";
 import { ExpiryBanner } from "@/components/license/expiry-banner";
 import Loader from "@/components/loader";
 import { api } from "@/lib/api";
@@ -132,13 +131,13 @@ function UserCard({ me }: { me: Me }) {
         render={
           <button
             type="button"
-            className="flex w-full items-center gap-2.5 rounded-xl border bg-card p-2 text-left shadow-xs outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="flex w-full items-center gap-2.5 rounded-xl border bg-sidebar-accent/40 p-2 text-left outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring/40"
           />
         }
       >
         <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
           {initials(me.email)}
-          <span className="absolute right-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-card" />
+          <span className="absolute right-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-sidebar" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-medium">{me.email}</span>
@@ -182,21 +181,27 @@ function Sidebar({
   const client = useQueryClient();
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-2.5 px-4">
-        <BrandMark className="size-7" />
-        <div className="min-w-0">
-          <div className="text-[15px] leading-tight font-semibold tracking-tight">Intentlock</div>
-          <div className="truncate text-xs text-muted-foreground">
-            {license ? licenseLabel(license) : " "}
+      <div className="shrink-0 px-3 pt-3">
+        <div className="flex h-12 items-center gap-2.5 rounded-xl border bg-sidebar-accent/40 px-2">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-card">
+            <BrandMark className="size-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-[15px] leading-tight font-semibold tracking-tight">
+              Intentlock
+            </div>
+            <div className="truncate text-xs text-muted-foreground">
+              {license ? licenseLabel(license) : " "}
+            </div>
           </div>
         </div>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-5 p-3">
         <SearchPalette pages={CRUMBS.filter((c) => c.href !== "/runs")} onNavigate={onNavigate} />
-        <nav className="flex flex-1 flex-col gap-5 overflow-y-auto" aria-label="Main">
+        <nav className="flex flex-1 flex-col gap-6 overflow-y-auto" aria-label="Main">
           {NAV.map(({ section, items, docs }, i) => (
             <div key={section} className={cn("grid gap-0.5", i === NAV.length - 1 && "mt-auto")}>
-              <div className="px-2.5 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+              <div className="px-2.5 pb-1.5 text-xs font-medium text-muted-foreground">
                 {section}
               </div>
               {items.map(({ href, label, icon: Icon }) => {
@@ -210,14 +215,12 @@ function Sidebar({
                     onFocus={() => prefetchPage(client, href, me.role)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 text-sidebar-foreground outline-none hover:bg-sidebar-accent/70 focus-visible:ring-2 focus-visible:ring-ring/40",
+                      "flex h-9 items-center gap-3 rounded-lg px-2.5 text-[15px] text-sidebar-foreground outline-none hover:bg-sidebar-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40",
                       active &&
-                        "border-sidebar-border bg-sidebar-accent font-medium text-foreground shadow-xs",
+                        "bg-sidebar-accent font-medium text-foreground hover:bg-sidebar-accent",
                     )}
                   >
-                    <Icon
-                      className={cn("size-4", active ? "text-foreground" : "text-muted-foreground")}
-                    />
+                    <Icon className="size-[18px] shrink-0 text-current opacity-90" />
                     {label}
                   </Link>
                 );
@@ -227,9 +230,9 @@ function Sidebar({
                   href={DOCS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-1.5 text-sidebar-foreground outline-none hover:bg-sidebar-accent/70 focus-visible:ring-2 focus-visible:ring-ring/40"
+                  className="flex h-9 items-center gap-3 rounded-lg px-2.5 text-[15px] text-sidebar-foreground outline-none hover:bg-sidebar-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
-                  <BookOpen className="size-4 text-muted-foreground" />
+                  <BookOpen className="size-[18px] shrink-0 opacity-90" />
                   Docs
                 </a>
               )}
@@ -261,8 +264,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const current = CRUMBS.find((i) => isActive(pathname, i.href));
 
   return (
-    <div className="flex min-h-svh bg-background">
-      <aside className="sticky top-0 z-20 hidden h-svh w-64 shrink-0 border-r bg-sidebar md:block">
+    <div className="flex min-h-svh bg-sidebar">
+      <aside className="sticky top-0 z-20 hidden h-svh w-64 shrink-0 bg-sidebar md:block">
         <Sidebar me={me} license={license} pathname={pathname} />
       </aside>
       <Sheet open={drawer} onOpenChange={setDrawer}>
@@ -276,10 +279,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
         </SheetContent>
       </Sheet>
-      <div className="min-w-0 flex-1 overflow-x-clip bg-hatch">
-        <div className="mx-auto flex min-h-svh w-full max-w-[1400px] flex-col bg-card min-[1656px]:border-x">
-          <header className="relative flex h-14 items-center gap-2 border-b px-4 md:px-6">
-            <FrameCorners bottom />
+      <div className="min-w-0 flex-1 overflow-x-clip md:py-2 md:pr-2">
+        <div className="flex min-h-svh w-full flex-col bg-card md:min-h-[calc(100svh-1rem)] md:rounded-xl md:border dark:bg-background">
+          <header className="flex h-14 items-center gap-2 border-b px-4 md:px-8">
             <Button
               variant="ghost"
               size="icon-sm"
@@ -297,7 +299,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
           </header>
           {license && can(me.role, UiAction.MANAGE_LICENSE) && <ExpiryBanner license={license} />}
-          <main className="flex-1 px-4 py-6 md:px-8 md:py-8">
+          <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 md:px-8 md:py-8">
             <MeContext value={me}>{children}</MeContext>
           </main>
         </div>

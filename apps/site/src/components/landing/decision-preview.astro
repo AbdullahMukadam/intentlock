@@ -1,0 +1,116 @@
+---
+import { Verdict } from "@intentlock/core";
+
+import { MINI_OUTLINE_BUTTON, MINI_PRIMARY_BUTTON } from "../../lib/button";
+import { FRAME, FRAME_PANEL, FRAME_STRIP } from "../../lib/frame";
+import Icon from "../icon.astro";
+import VerdictBadge from "./verdict-badge.astro";
+
+const DECISIONS = [
+  { at: "14:02:09", tool: "github_list_issues", note: "plan step 1", verdict: Verdict.ALLOW },
+  { at: "14:02:11", tool: "github_get_file", note: "plan step 2", verdict: Verdict.ALLOW },
+  {
+    at: "14:02:14",
+    tool: "github_add_collaborator",
+    note: "not in plan",
+    verdict: Verdict.BLOCK,
+  },
+  { at: "14:02:16", tool: "github_post_comment", note: "hold-comments", verdict: Verdict.HOLD },
+];
+
+const ARGS = [
+  { key: "repo", value: "acme/public-app" },
+  { key: "issue", value: "#482" },
+  { key: "body", value: "Duplicate of #311, closing." },
+];
+---
+
+<div
+  role="img"
+  aria-label="The Intentlock inbox: a decision log where an injected github_add_collaborator call is blocked, and a held github_post_comment call waiting for approval."
+  class:list={[FRAME, "text-left"]}
+>
+  <div class={FRAME_STRIP}>
+    <span class="flex items-center gap-2 font-medium text-foreground">
+      <span class="size-1.5 rounded-full bg-emerald-500"></span>
+      triage-bot · run 01JF8Q
+    </span>
+    <span class="hidden font-mono sm:inline">acme/public-app</span>
+  </div>
+  <div class:list={[FRAME_PANEL, "grid lg:grid-cols-[1.1fr_1fr]"]}>
+    <div class="min-w-0 border-b border-border/60 p-5 sm:p-6 lg:border-r lg:border-b-0">
+      <div class="flex items-center justify-between">
+        <p class="text-sm font-semibold">Decisions</p>
+        <p class="text-xs text-muted-foreground tabular-nums">4 calls checked</p>
+      </div>
+      <ol class="mt-4 grid">
+        {
+          DECISIONS.map((d) => (
+            <li class="flex items-center gap-3 border-t border-border/60 py-2.5 first:border-t-0">
+              <span class="hidden w-16 shrink-0 font-mono text-xs text-muted-foreground tabular-nums sm:block">
+                {d.at}
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-mono text-[13px]">{d.tool}</span>
+                <span class="block truncate text-xs text-muted-foreground">{d.note}</span>
+              </span>
+              <VerdictBadge verdict={d.verdict} />
+            </li>
+          ))
+        }
+      </ol>
+      <p
+        class="mt-3 flex items-center gap-1.5 border-t border-border/60 pt-3 text-xs text-muted-foreground"
+      >
+        <Icon name="link-chain" class="size-3.5" />
+        Chain verified · head <span class="font-mono">9f2c…e41a</span>
+      </p>
+    </div>
+    <div class="flex min-w-0 items-center justify-center bg-muted/30 p-4 sm:p-8">
+      <div class:list={[FRAME, "w-full max-w-sm bg-muted/60"]}>
+        <div class="flex items-center gap-2.5 px-3 py-2">
+          <span
+            class="flex size-7 items-center justify-center rounded-md border border-border/60 bg-background text-[11px] font-semibold"
+          >
+            TB
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-sm font-semibold">triage-bot</span>
+            <span class="block truncate text-xs text-muted-foreground">for alice@acme.dev</span>
+          </span>
+          <Icon name="ellipsis" class="size-4 text-muted-foreground" />
+        </div>
+        <div class:list={[FRAME_PANEL, "p-4"]}>
+          <div class="flex items-center justify-between gap-2">
+            <span class="truncate font-mono text-[13px] font-medium">github_post_comment</span>
+            <VerdictBadge verdict={Verdict.HOLD} />
+          </div>
+          <dl class="mt-3 grid gap-1.5 text-xs">
+            {
+              ARGS.map(({ key, value }) => (
+                <div class="flex gap-3">
+                  <dt class="w-12 shrink-0 text-muted-foreground">{key}</dt>
+                  <dd class="min-w-0 truncate font-mono">{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-3 rounded-md bg-muted/60 px-2.5 py-2 text-xs text-muted-foreground">
+            Rule <span class="font-mono text-foreground">hold-comments</span> · approvers:
+            approver, admin
+          </p>
+        </div>
+        <div class="flex items-center justify-between gap-2 px-3 py-2">
+          <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Icon name="clock" class="size-3.5" />
+            Expires in <span class="font-medium text-foreground">23 h</span>
+          </span>
+          <span class="flex gap-1.5">
+            <span class={MINI_OUTLINE_BUTTON}>Reject</span>
+            <span class={MINI_PRIMARY_BUTTON}>Approve</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

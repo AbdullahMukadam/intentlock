@@ -7,9 +7,10 @@ import { FAVICON_LINKS } from "../lib/favicons";
 interface Props {
   title: string;
   description: string;
+  framed?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, framed = true } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
 ---
@@ -43,12 +44,15 @@ const ogImage = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
     </script>
   </head>
   <body>
-    <div class="bg-hatch min-h-svh">
+    <div class:list={["min-h-svh overflow-x-clip", framed && "bg-hatch"]}>
       <SiteHeader />
-      <main id="main" class="mx-auto max-w-6xl border-x bg-background">
+      <main
+        id="main"
+        class:list={["bg-background", framed && "mx-auto max-w-6xl border-x"]}
+      >
         <slot />
       </main>
-      <SiteFooter />
+      <SiteFooter framed={framed} />
     </div>
   </body>
 </html>

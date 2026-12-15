@@ -1,8 +1,9 @@
 ---
+import { FRAME, FRAME_PANEL, ICON_TILE } from "../../lib/frame";
 import Icon, { type IconName } from "../icon.astro";
-import Corners from "./corners.astro";
 import PillarArt, { type PillarArt as Art } from "./pillar-art.astro";
-import SectionHeading from "./section-heading.astro";
+import Corners from "./corners.astro";
+import SectionHeading from "./centered-heading.astro";
 
 const PILLARS: { art: Art; title: string; text: string }[] = [
   {
@@ -56,31 +57,37 @@ const FEATURES: { icon: IconName; title: string; text: string }[] = [
 ];
 ---
 
-<section aria-labelledby="features" class="relative border-b">
+<section aria-labelledby="features" class="relative border-b px-5 py-14 sm:px-8 md:py-20">
   <Corners />
-  <SectionHeading id="features" title="Built to fail closed and to show its work" />
-  <ul class="grid gap-px border-t bg-border md:grid-cols-3">
+  <SectionHeading
+    id="features"
+    label="Features"
+    title="Built to fail closed and to show its work"
+  />
+  <ul class="mx-auto mt-12 grid max-w-6xl gap-4 md:grid-cols-3">
     {
       PILLARS.map(({ art, title, text }) => (
-        <li class="flex flex-col bg-background px-5 pt-5 pb-8 sm:px-6">
-          <div class="flex h-64 items-center justify-center">
+        <li class={FRAME}>
+          <div class:list={[FRAME_PANEL, "flex h-60 items-center justify-center"]}>
             <PillarArt art={art} />
           </div>
-          <h3 class="text-xl leading-snug font-medium tracking-[-0.025em] text-balance">{title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+          <div class="px-3 pt-3 pb-2.5">
+            <h3 class="text-sm font-semibold">{title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+          </div>
         </li>
       ))
     }
   </ul>
-  <ul class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="mx-auto mt-16 grid max-w-6xl gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
     {
       FEATURES.map(({ icon, title, text }) => (
-        <li class="flex gap-4 bg-background px-5 py-7 sm:px-6">
-          <span class="flex size-9 shrink-0 items-center justify-center border border-input bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05)]">
-            <Icon name={icon} class="size-[18px]" strokeWidth={1.75} />
+        <li class="flex gap-3.5">
+          <span class={ICON_TILE}>
+            <Icon name={icon} class="size-4" strokeWidth={1.75} />
           </span>
           <div>
-            <h3 class="font-medium tracking-[-0.015em]">{title}</h3>
+            <h3 class="text-sm font-semibold">{title}</h3>
             <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
           </div>
         </li>

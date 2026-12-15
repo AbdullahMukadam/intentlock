@@ -1,7 +1,7 @@
 import { Role } from "@intentlock/core";
 import { describe, expect, test } from "vitest";
 
-import { changeLabel } from "../../../src/components/overview/kpi-panel";
+import { changeLabel } from "../../../src/lib/change-label";
 import { StatsBucket } from "../../../src/lib/enums/stats-bucket.enum";
 import { UiAction } from "../../../src/lib/enums/ui-action.enum";
 import { fillSeries } from "../../../src/lib/fill-series";

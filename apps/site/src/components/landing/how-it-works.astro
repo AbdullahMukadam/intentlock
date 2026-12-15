@@ -1,7 +1,8 @@
 ---
+import { FRAME, FRAME_PANEL, FRAME_STRIP } from "../../lib/frame";
 import Icon from "../icon.astro";
 import Corners from "./corners.astro";
-import SectionHeading from "./section-heading.astro";
+import SectionHeading from "./centered-heading.astro";
 
 const STEPS = [
   {
@@ -10,7 +11,7 @@ const STEPS = [
   },
   {
     title: "Sign",
-    text: "Intentlock signs the plan with the agent's active policy version. A refresh never widens it.",
+    text: "Intentlock signs the plan with the agent's active policy version.",
   },
   {
     title: "Check",
@@ -27,25 +28,39 @@ const STEPS = [
 ];
 ---
 
-<section aria-labelledby="how-it-works" class="relative border-b">
+<section aria-labelledby="how-it-works" class="relative border-b px-5 py-14 sm:px-8 md:py-20">
   <Corners />
-  <SectionHeading id="how-it-works" title="One plan per request, checked on every tool call" />
-  <ol class="grid gap-px border-t bg-border md:grid-cols-5">
-    {
-      STEPS.map((step, i) => (
-        <li class="relative flex flex-col bg-background px-5 py-8 sm:px-6">
-          <h3 class="text-lg font-medium tracking-[-0.02em]">{step.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-          {i < STEPS.length - 1 && (
-            <span
-              aria-hidden="true"
-              class="absolute top-1/2 -right-3 z-10 hidden size-6 -translate-y-1/2 items-center justify-center border border-input bg-background md:flex"
-            >
-              <Icon name="chevron-right" class="size-3.5" />
+  <SectionHeading
+    id="how-it-works"
+    label="How it works"
+    title="One plan per request, checked on every tool call"
+    text="The plan is fixed before the agent reads untrusted text, so a prompt injection can ask for anything and still only get what was planned."
+  />
+  <div class:list={[FRAME, "mx-auto mt-12 max-w-6xl"]}>
+    <ol
+      class:list={[
+        FRAME_PANEL,
+        "grid divide-y divide-border/60 md:grid-cols-5 md:divide-x md:divide-y-0",
+      ]}
+    >
+      {
+        STEPS.map((step, i) => (
+          <li class="flex flex-col p-5 sm:p-6">
+            <span class="font-mono text-xs text-muted-foreground tabular-nums">
+              {String(i + 1).padStart(2, "0")}
             </span>
-          )}
-        </li>
-      ))
-    }
-  </ol>
+            <h3 class="mt-3 text-base font-semibold">{step.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class:list={[FRAME_STRIP, "justify-start"]}>
+      <Icon name="info" class="size-3.5 shrink-0" />
+      <span>
+        A token refresh re-signs the <span class="font-medium text-foreground">same plan hash</span
+        >. It never widens the plan.
+      </span>
+    </p>
+  </div>
 </section>

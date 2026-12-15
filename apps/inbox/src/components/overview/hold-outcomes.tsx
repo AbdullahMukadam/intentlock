@@ -6,12 +6,14 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@intentlock/ui/components/chart";
-import { Panel, PanelBody, PanelHeader, PanelTitle } from "@intentlock/ui/components/panel";
+import { Panel, PanelBody, PanelHeader } from "@intentlock/ui/components/panel";
 import { Hand } from "lucide-react";
 import { Bar, BarChart, XAxis, YAxis } from "recharts";
 
 import { EmptyState } from "@/components/empty-state";
 import type { Overview } from "@/lib/schemas";
+
+import { CardTitle } from "./card-title";
 
 const CONFIG = {
   approved: { label: "Approved", color: "var(--success)" },
@@ -27,12 +29,12 @@ export function HoldOutcomes({ overview }: { overview: Overview }) {
   return (
     <Panel>
       <PanelHeader>
-        <PanelTitle>
-          <Hand />
-          Hold outcomes
-        </PanelTitle>
+        <CardTitle
+          title="Hold outcomes"
+          info="How held calls were resolved in the range: approved, rejected, or left to expire."
+        />
       </PanelHeader>
-      <PanelBody className="grid gap-3">
+      <PanelBody className="grid content-start gap-4">
         {total === 0 ? (
           <EmptyState
             icon={Hand}
@@ -42,7 +44,10 @@ export function HoldOutcomes({ overview }: { overview: Overview }) {
           />
         ) : (
           <>
-            <ChartContainer config={CONFIG} className="h-10 w-full">
+            <span className="text-2xl leading-none font-semibold tracking-tight tabular-nums">
+              {total.toLocaleString()}
+            </span>
+            <ChartContainer config={CONFIG} className="h-3 w-full overflow-hidden rounded-full">
               <BarChart
                 data={[outcomes]}
                 layout="vertical"
@@ -67,7 +72,7 @@ export function HoldOutcomes({ overview }: { overview: Overview }) {
                 ))}
               </BarChart>
             </ChartContainer>
-            <dl className="grid gap-2 text-xs sm:grid-cols-3">
+            <dl className="grid gap-2.5 text-[13px]">
               {KEYS.map((key) => (
                 <div key={key} className="flex min-w-0 items-center gap-1.5">
                   <span

@@ -1,4 +1,4 @@
-import { Panel, PanelBody, PanelHeader, PanelTitle } from "@intentlock/ui/components/panel";
+import { Panel, PanelBody, PanelHeader } from "@intentlock/ui/components/panel";
 import {
   Table,
   TableBody,
@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@intentlock/ui/components/table";
-import { ScrollText, ShieldCheck, Wrench } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/empty-state";
@@ -15,16 +15,20 @@ import { ActivityParam } from "@/lib/enums/activity-param.enum";
 import { AuditVerdict } from "@/lib/enums/audit-verdict.enum";
 import type { Overview } from "@/lib/schemas";
 
+import { CardTitle } from "./card-title";
+
 function TopList({
   title,
+  info,
+  empty,
   column,
-  icon: Icon,
   rows,
   filter,
 }: {
   title: string;
+  info: string;
+  empty: { title: string; description: string };
   column: string;
-  icon: React.ComponentType<{ className?: string }>;
   rows: { key: string; count: number }[];
   filter: ActivityParam;
 }) {
@@ -32,17 +36,14 @@ function TopList({
   return (
     <Panel>
       <PanelHeader>
-        <PanelTitle>
-          <Icon />
-          {title}
-        </PanelTitle>
+        <CardTitle title={title} info={info} />
       </PanelHeader>
       <PanelBody className="overflow-hidden p-0">
         {rows.length === 0 ? (
           <EmptyState
             icon={ShieldCheck}
-            title="Nothing blocked"
-            description="No calls were blocked in this range."
+            title={empty.title}
+            description={empty.description}
             className="py-8"
           />
         ) : (
@@ -50,7 +51,7 @@ function TopList({
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead>{column}</TableHead>
-                <TableHead className="w-40">Blocked</TableHead>
+                <TableHead className="w-32">Blocked</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -85,23 +86,37 @@ function TopList({
   );
 }
 
+const NOTHING_BLOCKED = {
+  title: "Nothing blocked",
+  description: "No calls were blocked in this range.",
+};
+
 export function TopBlocked({ overview: o }: { overview: Overview }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <>
       <TopList
         title="Top blocked tools"
+        info="Tools with the most blocked calls in the range. Click one to see those calls."
+        empty={NOTHING_BLOCKED}
         column="Tool"
-        icon={Wrench}
         filter={ActivityParam.TOOL}
         rows={o.topBlockedTools.map((t) => ({ key: t.tool, count: t.count }))}
       />
       <TopList
         title="Top blocking rules"
+        info="Policy rules that blocked the most calls in the range. Blocks by the default or by the plan check are not counted here."
+        empty={
+          o.topBlockedTools.length === 0
+            ? NOTHING_BLOCKED
+            : {
+                title: "No rule blocked a call",
+                description: "Blocks in this range came from the policy default or the plan check.",
+              }
+        }
         column="Rule"
-        icon={ScrollText}
         filter={ActivityParam.RULE_ID}
         rows={o.topBlockedRules.map((r) => ({ key: r.ruleId, count: r.count }))}
       />
-    </div>
+    </>
   );
 }

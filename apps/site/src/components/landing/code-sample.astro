@@ -1,7 +1,9 @@
 ---
+import { FRAME, FRAME_PANEL } from "../../lib/frame";
 import CodePanel from "./code-panel.astro";
+import CopyButton from "./copy-button.astro";
 import Corners from "./corners.astro";
-import SectionHeading from "./section-heading.astro";
+import SectionHeading from "./centered-heading.astro";
 
 const AGENT = `import {
   createGuard,
@@ -51,10 +53,82 @@ const FILES = [
 ];
 ---
 
-<section aria-labelledby="code" class="relative border-b">
+<section aria-labelledby="code" class="relative border-b px-5 py-14 sm:px-8 md:py-20">
   <Corners />
-  <SectionHeading id="code" title="Wrap your tool loop, write a policy" />
-  <div class="grid gap-px border-t bg-border lg:grid-cols-2">
-    {FILES.map((file) => <CodePanel {...file} />)}
+  <SectionHeading
+    id="code"
+    label="Developer experience"
+    title="Wrap your tool loop, write a policy"
+    text="The guard runs your model's tool loop and checks each call. Policies are plain YAML, versioned on the server."
+  />
+  <div class:list={[FRAME, "code-tabs mx-auto mt-12 max-w-4xl"]}>
+    <div class="flex items-center justify-between gap-3 px-1 py-1">
+      <div
+        role="tablist"
+        aria-label="Example files"
+        class="inline-flex h-8 items-center gap-0.5 rounded-lg border border-border/60 bg-background p-0.5"
+      >
+        {
+          FILES.map((file, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`code-tab-${i}`}
+              aria-controls={`code-panel-${i}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+              class="h-7 rounded-md px-2.5 font-mono text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground aria-selected:bg-muted aria-selected:text-foreground"
+            >
+              {file.name}
+            </button>
+          ))
+        }
+      </div>
+      {
+        FILES.map((file, i) => (
+          <span data-copy-for={i} class:list={[i > 0 && "hidden"]}>
+            <CopyButton text={file.code} label={`Copy ${file.name}`} />
+          </span>
+        ))
+      }
+    </div>
+    {
+      FILES.map((file, i) => (
+        <div
+          role="tabpanel"
+          id={`code-panel-${i}`}
+          aria-labelledby={`code-tab-${i}`}
+          class:list={[FRAME_PANEL, "overflow-hidden", i > 0 && "hidden"]}
+        >
+          <CodePanel code={file.code} lang={file.lang} class="min-h-[30rem]" />
+        </div>
+      ))
+    }
   </div>
 </section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".code-tabs")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const copies = [...root.querySelectorAll<HTMLElement>("[data-copy-for]")];
+    const select = (index: number) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-selected", String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      panels.forEach((panel, i) => panel.classList.toggle("hidden", i !== index));
+      copies.forEach((copy, i) => copy.classList.toggle("hidden", i !== index));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (event) => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        const next = (i + step + tabs.length) % tabs.length;
+        select(next);
+        tabs[next]?.focus();
+      });
+    });
+  }
+</script>

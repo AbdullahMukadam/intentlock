@@ -31,6 +31,8 @@ export function useApi<S extends z.ZodType>(
     error: query.error ?? undefined,
     loading: enabled && query.isPending,
     stale: query.isPlaceholderData,
+    fetching: enabled && query.isFetching,
+    updatedAt: query.dataUpdatedAt,
     reload: useCallback(() => {
       if (enabled) refetch({ cancelRefetch: false }).catch(() => undefined);
     }, [enabled, refetch]),
