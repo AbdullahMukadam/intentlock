@@ -1,11 +1,12 @@
-import { Panel, PanelBody, PanelHeader, PanelTitle } from "@intentlock/ui/components/panel";
+import { Panel, PanelBody, PanelHeader } from "@intentlock/ui/components/panel";
 import { cn } from "@intentlock/ui/lib/utils";
-import { Gauge } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 
 import { formatDuration } from "@/lib/format";
 import type { Overview } from "@/lib/schemas";
+
+import { CardTitle } from "./card-title";
 
 function Stat({
   label,
@@ -22,24 +23,24 @@ function Stat({
 }) {
   const content = (
     <>
-      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className="text-[13px] text-muted-foreground">{label}</div>
       <div
         className={cn(
-          "mt-1.5 text-xl font-semibold tracking-tight tabular-nums",
+          "mt-2 text-2xl leading-none font-semibold tracking-tight tabular-nums",
           alert && "text-destructive",
         )}
       >
         {value}
       </div>
-      <div className="mt-1 truncate text-xs text-muted-foreground">{hint}</div>
+      <div className="mt-2 truncate text-xs text-muted-foreground">{hint}</div>
     </>
   );
   return href ? (
-    <Link href={href} className="block p-4 hover:bg-muted/40">
+    <Link href={href} className="block p-5 hover:bg-muted/40">
       {content}
     </Link>
   ) : (
-    <div className="p-4">{content}</div>
+    <div className="p-5">{content}</div>
   );
 }
 
@@ -47,10 +48,10 @@ export function StatTiles({ overview: o }: { overview: Overview }) {
   return (
     <Panel>
       <PanelHeader>
-        <PanelTitle>
-          <Gauge />
-          Operations
-        </PanelTitle>
+        <CardTitle
+          title="Operations"
+          info="Health of the approval and audit pipeline for the selected range."
+        />
       </PanelHeader>
       <PanelBody className="grid grid-cols-2 divide-x divide-y overflow-hidden p-0 md:grid-cols-4 md:divide-y-0">
         <Stat

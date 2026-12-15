@@ -2,7 +2,7 @@
 
 import { API_ENDPOINTS } from "@intentlock/core";
 import { Input } from "@intentlock/ui/components/input";
-import { Panel, PanelBody, PanelHeader, PanelTitle } from "@intentlock/ui/components/panel";
+import { Panel, PanelBody, PanelHeader } from "@intentlock/ui/components/panel";
 import { Skeleton } from "@intentlock/ui/components/skeleton";
 import { cn } from "@intentlock/ui/lib/utils";
 import {
@@ -25,6 +25,7 @@ import { useEffect, useState } from "react";
 
 import { agentNames } from "@/components/agent-filter";
 import { EmptyState } from "@/components/empty-state";
+import { SegmentedControl } from "@/components/segmented-control";
 import { activityWindow } from "@/lib/activity-window";
 import { apiUrl } from "@/lib/api";
 import { ActivityWindow } from "@/lib/enums/activity-window.enum";
@@ -34,6 +35,8 @@ import { type AgentSummary, AuditPage, type AuditRow } from "@/lib/schemas";
 import { LATEST_ACTIVITY_LIMIT } from "@/lib/constants";
 import { errorMessage } from "@/lib/error-message";
 import { useApi } from "@/lib/use-api";
+
+import { CardTitle } from "./card-title";
 
 const POLL_MS = 15_000;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -135,10 +138,10 @@ export function LatestActivity({ agentId, agents }: { agentId: string; agents: A
   return (
     <Panel className="h-[32rem] xl:absolute xl:inset-0 xl:h-auto">
       <PanelHeader>
-        <PanelTitle>
-          <Activity />
-          Latest activity
-        </PanelTitle>
+        <CardTitle
+          title="Latest activity"
+          info="Plans, decisions, approvals and policy changes, newest first. Refreshes every 15 seconds."
+        />
         <Link
           href="/activity"
           className="inline-flex items-center gap-0.5 text-xs font-medium text-muted-foreground hover:text-foreground"
@@ -147,28 +150,20 @@ export function LatestActivity({ agentId, agents }: { agentId: string; agents: A
         </Link>
       </PanelHeader>
       <PanelBody className="flex min-h-0 flex-col overflow-hidden p-0">
-        <div className="grid gap-3 p-4 pb-0">
-          <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Time window">
-            {Object.values(ActivityWindow).map((w) => (
-              <button
-                key={w}
-                type="button"
-                aria-pressed={w === window}
-                onClick={() => {
-                  setWindow(w);
-                  setSpan(activityWindow(w, new Date()));
-                }}
-                className={cn(
-                  "h-8 rounded-lg border text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-                  w === window
-                    ? "border-primary bg-primary text-primary-foreground shadow-xs"
-                    : "bg-card text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-                )}
-              >
-                {WINDOWS[w].tab}
-              </button>
-            ))}
-          </div>
+        <div className="grid gap-3 p-5 pb-0">
+          <SegmentedControl
+            label="Time window"
+            className="w-full"
+            value={window}
+            options={Object.values(ActivityWindow).map((w) => ({
+              value: w,
+              label: WINDOWS[w].tab,
+            }))}
+            onChange={(w) => {
+              setWindow(w);
+              setSpan(activityWindow(w, new Date()));
+            }}
+          />
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -180,7 +175,7 @@ export function LatestActivity({ agentId, agents }: { agentId: string; agents: A
               className="pl-9"
             />
           </div>
-          <p className="border-b border-dashed pb-3 text-xs text-muted-foreground">
+          <p className="border-b pb-3 text-xs text-muted-foreground">
             <span className="text-sm font-semibold text-foreground tabular-nums">
               {data?.total ?? "–"}
             </span>{" "}
@@ -213,7 +208,7 @@ export function LatestActivity({ agentId, agents }: { agentId: string; agents: A
           />
         ) : (
           <div className="relative min-h-0 flex-1">
-            <ol className="relative h-full overflow-y-auto px-4 pt-2 pb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <ol className="relative h-full overflow-y-auto px-5 pt-2 pb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {data.entries.map((row, i) => {
                 const { icon: Icon, tone } = look(row);
                 const who = [row.agentId && (names.get(row.agentId) ?? "agent"), row.user]

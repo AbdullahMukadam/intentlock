@@ -32,7 +32,7 @@ export function AgentFilter({
   agents,
   failed = false,
   ...props
-}: { agents: AgentSummary[]; failed?: boolean } & React.ComponentProps<"select">) {
+}: { agents: AgentSummary[]; failed?: boolean } & React.ComponentProps<typeof NativeSelect>) {
   return (
     <NativeSelect aria-label="Agent" {...props}>
       <option value="">All agents</option>
